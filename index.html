@@ -6,7 +6,7 @@
 <title>🎁 A little something for you</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Great+Vibes&family=Indie+Flower&family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root { --bg:#000; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -75,8 +75,74 @@
   .scrollHint.show { opacity:1; }
   @keyframes bob { 50% { transform:translateY(6px); } }
 
-  #note { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; padding:32px 24px; }
-  #noteText { white-space:pre-line; line-height:1.5; }
+  /* ===== LETTER SECTION ===== */
+  #tree.active { scroll-snap-type:y mandatory; }
+  .treeArea, #note { scroll-snap-align:start; }
+  #note { position:relative; height:100vh; height:100dvh; overflow:hidden; }
+  #snowCanvas { position:absolute; inset:0; width:100%; height:100%; }
+  .stage { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+
+  .env-wrap { position:relative; width:min(92vw, 560px); aspect-ratio:2.15 / 1;
+    container-type:inline-size; opacity:0; }
+  .env { position:absolute; inset:0; }
+  .env-front, .env-back { position:absolute; inset:0; border-radius:3px; }
+
+  /* front (address side) */
+  .env-front { background:#fbfaf6; box-shadow:0 18px 40px #000c; overflow:hidden; }
+  .airmail { position:absolute; inset:2.2cqw; border:1.9cqw solid;
+    border-image:repeating-linear-gradient(-45deg, #c41e3a 0 2.4cqw, #fbfaf6 2.4cqw 4cqw) 19; }
+  .from { position:absolute; left:7.5%; top:12%; color:#1d1d1d; line-height:1.05; }
+  .from .name { font-family:"Great Vibes", cursive; font-size:7.4cqw; }
+  .from .lines { font-family:"Mountains of Christmas", serif; font-size:3.1cqw; margin-top:.8cqw;
+    font-weight:700; white-space:pre-line; line-height:1.25; }
+  .to { position:absolute; left:50%; top:58%; transform:translate(-50%,-50%); text-align:center;
+    font-family:"Mountains of Christmas", serif; font-weight:700; color:#1d1d1d; white-space:pre-line;
+    font-size:3.6cqw; line-height:1.3; }
+  .to .name { font-size:5.2cqw; }
+  .stamp { position:absolute; right:7.5%; top:12%; width:15cqw; padding:.9cqw; background:#fff;
+    border:.6cqw dotted #e3ddd0; box-shadow:0 1px 3px #0003; }
+  .stamp-art { background:#1f5135; color:#fdf6e3; text-align:center; padding:1cqw .6cqw .7cqw;
+    font-family:"Mountains of Christmas", serif; font-weight:700; font-size:1.9cqw; line-height:1.1; }
+  .stamp-art svg { width:7cqw; height:7cqw; display:block; margin:0 auto .5cqw; }
+  .postmark { position:absolute; right:4%; bottom:9%; width:27cqw; transform:rotate(-10deg);
+    opacity:.85; color:#c41e3a; }
+  .flake { position:absolute; color:#d4d4d4; font-size:4cqw; }
+
+  /* back (flap side) */
+  .env-back { display:none; perspective:900px; }
+  .env-back .inside { position:absolute; inset:0; background:#d9cdb6; border-radius:3px; z-index:0; }
+  .paper { position:absolute; left:5%; right:5%; top:5%; height:90%; z-index:2;
+    background:var(--paper, #fffaf0); border-radius:2px; box-shadow:0 -2px 6px #0002;
+    padding:3cqw 4cqw; overflow:hidden; }
+  .paper .g { font-family:"Great Vibes", cursive; font-size:7cqw; color:#b3122e; }
+  .paper .l { height:1.4cqw; border-bottom:1px solid #d9e3f0; margin-top:2.4cqw; }
+  .pocket { position:absolute; inset:0; z-index:4; }
+  .pocket div { position:absolute; inset:0; }
+  .pocket .pl { background:#efe8da; clip-path:polygon(0 0, 52% 56%, 0 100%); }
+  .pocket .pr { background:#ece4d4; clip-path:polygon(100% 0, 48% 56%, 100% 100%); }
+  .pocket .pb { background:#f5f0e6; clip-path:polygon(0 100%, 50% 44%, 100% 100%); }
+  .back-shadow { position:absolute; inset:0; box-shadow:0 18px 40px #000c; border-radius:3px; z-index:-1; }
+  .flap { position:absolute; left:0; right:0; top:0; height:60%; z-index:6; transform-origin:top center;
+    filter:drop-shadow(0 2px 2px #0003); }
+  .flap-shape { position:absolute; inset:0; background:#f1eadc; clip-path:polygon(0 0, 100% 0, 50% 100%); }
+  .seal { position:absolute; left:50%; bottom:0; width:13cqw; height:13cqw; transform:translate(-50%, 40%);
+    border-radius:50%; background:radial-gradient(circle at 35% 30%, #e0384f, #9e0f24 70%);
+    box-shadow:0 2px 4px #0006, inset 0 0 0 1cqw #0002; display:flex; align-items:center; justify-content:center;
+    color:#ffd9de; font-family:"Great Vibes", cursive; font-size:7cqw; padding-bottom:.6cqw; }
+
+  /* the full letter */
+  .letter { display:none; position:absolute; inset:0; margin:auto; z-index:10;
+    width:min(92vw, 560px); height:min(86dvh, 820px); transform-origin:top left;
+    background:var(--paper, #fffaf0); border:9px solid;
+    border-image:repeating-linear-gradient(-45deg, #c41e3a 0 12px, var(--paper, #fffaf0) 12px 20px) 9;
+    box-shadow:0 20px 60px #000d; }
+  .letter-scroll { height:100%; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    padding:clamp(18px,5vw,34px) clamp(20px,6vw,40px) 40px; }
+  .letter .greeting { line-height:1.1; margin-bottom:.2em; }
+  .letter .body { white-space:pre-line; line-height:var(--lh, 1.7em);
+    background-image:linear-gradient(transparent calc(100% - 1px), #d6e0ee 1px);
+    background-size:100% var(--lh, 1.7em); background-attachment:local; }
+  .letter .signoff { white-space:pre-line; text-align:right; margin-top:1em; }
   @keyframes blink { 50% { opacity:0; } }
 </style>
 </head>
@@ -92,25 +158,40 @@
     nagText: "finish the video :<"
   };
 
-  // ===== YOUR NOTE (the part they see after scrolling down) =====
-  const NOTE = {
-    // Use \n for a new line
-    text: "write your note here :)\n\nmerry chwismas!!",
+  // ===== YOUR LETTER (the part they see after scrolling down) =====
+  const LETTER = {
+    greeting: "Dear Lucas",
 
-    // Font: any font installed on phones, or a Google Font (see note below)
-    font: "'JetBrains Mono', monospace",
-    size: "20px",            // e.g. "16px", "24px", "6vw" (scales with screen width)
-    color: "#ffffff",        // any colour, e.g. "#39ff14" (neon green), "red", "#ffd166"
-    bold: false,
+    // Write between the two ` marks. Line breaks show exactly as you type them.
+    body: `
+Heh i keep my promises, It might’ve been from Oct 8 at 6:55pm but i finished it eventually :D
+(U BETTER FIND YOUR IRON)
 
-    // Placement
-    horizontal: "center",    // "left" | "center" | "right"  (where the block sits)
-    vertical: "center",      // "top" | "center" | "bottom"  (where the block sits)
-    textAlign: "center",     // "left" | "center" | "right"  (how lines line up)
-    maxWidth: "600px"        // how wide the text can get before wrapping
+I've had a wonderful past few months, partially to you and I just wanted to say thank you! I don't think I say it enough, but I really appreciate having you in my life. You make even the most ordinary days a little more special, and I'm grateful for all the little moments we've shared.
+I hope you know how much you mean to me. I'm excited for all the memories we still get to make together, and I hope you don’t too homesick in japan
+`,
+
+    signoff: "",                 // e.g. "love, Sam" (leave "" to hide it)
+
+    // Look
+    greetingFont:  "'Great Vibes', cursive",
+    greetingSize:  "clamp(46px, 13vw, 72px)",
+    greetingColor: "#b3122e",
+    bodyFont:      "'Indie Flower', cursive",
+    bodySize:      "clamp(18px, 4.8vw, 22px)",
+    bodyColor:     "#2a2a2a",
+    paperColor:    "#fffaf0"
   };
-  // To use another Google Font: add its <link> next to the JetBrains Mono one
-  // at the top of this file, then put its name in `font` above.
+
+  // ===== THE ENVELOPE =====
+  const ENVELOPE = {
+    fromName:  "me :)",
+    fromLines: "1 Peppermint Way\nThe North Pole\n88888",
+    toName:    "Lucas",
+    toLines:   "c/o his missing iron\nTokyo, Japan"
+  };
+  // Fonts come from Google Fonts (the <link> at the top of the file).
+  // To try another one, add it to that link, then put its name above.
 </script>
 <!-- ==================================== -->
 
@@ -134,7 +215,50 @@
     <canvas id="treeCanvas"></canvas>
     <div class="scrollHint" id="scrollHint">scroll down<br>↓</div>
   </div>
-  <div id="note"><div id="noteText"></div></div>
+  <div id="note">
+    <canvas id="snowCanvas"></canvas>
+    <div class="stage">
+      <div class="env-wrap" id="envWrap">
+        <div class="env" id="env">
+          <div class="env-front" id="envFront">
+            <div class="airmail"></div>
+            <div class="from"><div class="name" id="fromName"></div><div class="lines" id="fromLines"></div></div>
+            <div class="stamp"><div class="stamp-art">
+              <svg viewBox="0 0 40 40"><polygon points="20,4 21.5,8 26,8 22.5,10.5 24,15 20,12.3 16,15 17.5,10.5 14,8 18.5,8" fill="#ffd166"/>
+                <polygon points="20,11 28,21 24,21 31,30 9,30 16,21 12,21" fill="#7bc47f"/><rect x="18" y="30" width="4" height="5" fill="#a66a3f"/></svg>
+              CHWISMAS<br>POST</div></div>
+            <svg class="postmark" viewBox="0 0 170 100">
+              <defs><path id="ring" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
+              <g fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="26"/>
+                <path d="M100 30 q8 -6 16 0 t16 0 t16 0 t16 0"/><path d="M100 43 q8 -6 16 0 t16 0 t16 0 t16 0"/>
+                <path d="M100 56 q8 -6 16 0 t16 0 t16 0 t16 0"/><path d="M100 69 q8 -6 16 0 t16 0 t16 0 t16 0"/>
+              </g>
+              <text font-family="Mountains of Christmas, serif" font-weight="700" font-size="11.5" fill="currentColor" letter-spacing="1">
+                <textPath href="#ring">CHRISTMAS DELIVERY ★ NORTH POLE ★</textPath></text>
+              <text x="50" y="59" text-anchor="middle" font-size="26" fill="currentColor">❄</text>
+            </svg>
+            <div class="flake" style="right:26%; top:12%">❄</div>
+            <div class="flake" style="right:30%; top:52%; font-size:3cqw">❄</div>
+            <div class="flake" style="right:4.5%; top:44%; font-size:3.4cqw">❄</div>
+            <div class="to"><div class="name" id="toName"></div><div id="toLines"></div></div>
+          </div>
+          <div class="env-back" id="envBack">
+            <div class="back-shadow"></div>
+            <div class="inside"></div>
+            <div class="paper" id="paper"><div class="g" id="paperGreeting"></div><div class="l"></div><div class="l"></div><div class="l"></div></div>
+            <div class="pocket"><div class="pl"></div><div class="pr"></div><div class="pb"></div></div>
+            <div class="flap" id="flap"><div class="flap-shape" id="flapShape"></div><div class="seal" id="seal">L</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="letter" id="letter"><div class="letter-scroll" id="letterScroll">
+      <div class="greeting" id="greeting"></div>
+      <div class="body" id="letterBody"></div>
+      <div class="signoff" id="signoff"></div>
+    </div></div>
+  </div>
 </section>
 
 <div id="fade"></div>
@@ -262,20 +386,129 @@ window.addEventListener('beforeunload', e => {
   if (watching) { e.preventDefault(); e.returnValue = CONFIG.nagText; return CONFIG.nagText; }
 });
 
-/* ---------------- Note setup ---------------- */
-(function applyNote() {
-  const note = $('note'), t = $('noteText');
-  const pos = { left:'flex-start', top:'flex-start', center:'center', right:'flex-end', bottom:'flex-end' };
-  t.textContent = NOTE.text;
-  t.style.fontFamily = NOTE.font;
-  t.style.fontSize = NOTE.size;
-  t.style.color = NOTE.color;
-  t.style.fontWeight = NOTE.bold ? 'bold' : 'normal';
-  t.style.textAlign = NOTE.textAlign;
-  t.style.maxWidth = NOTE.maxWidth;
-  note.style.alignItems = pos[NOTE.horizontal] || 'center';
-  note.style.justifyContent = pos[NOTE.vertical] || 'center';
+/* ---------------- Letter setup ---------------- */
+(function setupLetter() {
+  document.documentElement.style.setProperty('--paper', LETTER.paperColor);
+  const g = $('greeting');
+  g.textContent = LETTER.greeting;
+  Object.assign(g.style, { fontFamily: LETTER.greetingFont, fontSize: LETTER.greetingSize, color: LETTER.greetingColor });
+  $('paperGreeting').textContent = LETTER.greeting;
+  $('paperGreeting').style.fontFamily = LETTER.greetingFont;
+  $('paperGreeting').style.color = LETTER.greetingColor;
+  const b = $('letterBody');
+  b.textContent = LETTER.body.trim();
+  Object.assign(b.style, { fontFamily: LETTER.bodyFont, fontSize: LETTER.bodySize, color: LETTER.bodyColor });
+  const s = $('signoff');
+  s.textContent = LETTER.signoff;
+  Object.assign(s.style, { fontFamily: LETTER.bodyFont, fontSize: LETTER.bodySize, color: LETTER.bodyColor });
+  $('fromName').textContent = ENVELOPE.fromName;
+  $('fromLines').textContent = ENVELOPE.fromLines;
+  $('toName').textContent = ENVELOPE.toName;
+  $('toLines').textContent = ENVELOPE.toLines;
+  $('seal').textContent = (ENVELOPE.toName || ' ')[0];
 })();
+
+/* ---------------- Snow behind the envelope ---------------- */
+let snowStarted = false;
+function startSnow() {
+  if (snowStarted) return; snowStarted = true;
+  const c = $('snowCanvas'), ctx = c.getContext('2d');
+  let W, H;
+  const resize = () => {
+    const dpr = window.devicePixelRatio || 1;
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize(); addEventListener('resize', resize);
+  const tints = ['220,235,255', '255,240,210', '200,220,255', '255,255,255'];
+  const flakes = Array.from({ length: 110 }, () => ({
+    x: Math.random(), y: Math.random(), sp: 0.3 + Math.random() * 0.9,
+    ph: Math.random() * Math.PI * 2, tw: 0.6 + Math.random() * 1.4,
+    tint: tints[Math.floor(Math.random() * tints.length)]
+  }));
+  let last = 0;
+  (function frame(now) {
+    requestAnimationFrame(frame);
+    if (now - last < 33) return;
+    last = now;
+    const t = now / 1000;
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.y += f.sp * 0.0016;
+      if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+      const x = f.x * W + Math.sin(t * 0.5 + f.ph) * 12, y = f.y * H;
+      const pulse = (0.5 + 0.5 * Math.sin(t * f.tw + f.ph)) ** 4;
+      const ch = pulse > 0.7 ? '+' : f.sp > 0.8 ? '*' : pulse > 0.3 ? '*' : '.';
+      const size = 10 + f.sp * 8;
+      ctx.font = `${size}px "JetBrains Mono", monospace`;
+      ctx.fillStyle = `rgba(${f.tint},${0.25 + 0.75 * Math.max(pulse, f.sp * 0.6)})`;
+      ctx.fillText(ch, x, y);
+      if (pulse > 0.9) {                       // little twinkle cross
+        ctx.fillStyle = `rgba(${f.tint},${(pulse - 0.9) * 6})`;
+        ctx.fillText('-', x - size * 0.6, y); ctx.fillText('-', x + size * 0.6, y);
+      }
+    }
+  })(0);
+}
+
+/* ---------------- Envelope animation ---------------- */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let letterStarted = false;
+async function playLetter() {
+  if (letterStarted) return; letterStarted = true;
+  const wrap = $('envWrap'), env = $('env'), flap = $('flap'), paper = $('paper'), letter = $('letter');
+  await sleep(500);
+
+  // 1. drop in, address side up
+  wrap.style.opacity = 1;
+  await wrap.animate([
+    { transform: 'translateY(-110vh) rotate(-16deg)', easing: 'cubic-bezier(.55,0,.9,.6)' },
+    { transform: 'translateY(5%) rotate(3deg)', offset: .72, easing: 'ease-out' },
+    { transform: 'translateY(-3%) rotate(-1.5deg)', offset: .86, easing: 'ease-in-out' },
+    { transform: 'translateY(0) rotate(0)' }
+  ], { duration: 1400 }).finished;
+  await sleep(900);
+
+  // 2. flip over
+  await env.animate([{ transform: 'translateY(0) scaleX(1)' }, { transform: 'translateY(-8%) scaleX(0)' }],
+    { duration: 330, easing: 'ease-in' }).finished;
+  $('envFront').style.display = 'none';
+  $('envBack').style.display = 'block';
+  await env.animate([{ transform: 'translateY(-8%) scaleX(0)' }, { transform: 'translateY(0) scaleX(1)' }],
+    { duration: 330, easing: 'ease-out' }).finished;
+  await sleep(600);
+
+  // 3. break the seal and open the flap
+  $('seal').animate([{ transform: 'translate(-50%,40%) scale(1)', opacity: 1 },
+    { transform: 'translate(-50%,40%) scale(1.2)', opacity: 1, offset: .4 },
+    { transform: 'translate(-50%,40%) scale(.2)', opacity: 0 }], { duration: 450, fill: 'forwards' });
+  await sleep(350);
+  const open = flap.animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(180deg)' }],
+    { duration: 850, easing: 'ease-in-out', fill: 'forwards' });
+  setTimeout(() => { flap.style.zIndex = 1; $('flapShape').style.background = '#e3d8c3'; }, 425);
+  await open.finished;
+  await sleep(150);
+
+  // 4. letter slides up out of the envelope
+  await paper.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-60%)' }],
+    { duration: 1100, easing: 'cubic-bezier(.3,.8,.3,1)', fill: 'forwards' }).finished;
+  await sleep(400);
+
+  // 5. letter comes forward and unfolds; envelope drops away
+  letter.style.display = 'block';
+  const pr = paper.getBoundingClientRect(), lr = letter.getBoundingClientRect();
+  const from = `translate(${pr.left - lr.left}px, ${pr.top - lr.top}px) scale(${pr.width / lr.width}, ${pr.height / lr.height})`;
+  paper.style.visibility = 'hidden';
+  wrap.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(70vh) rotate(8deg)', opacity: 0 }],
+    { duration: 1000, easing: 'ease-in', fill: 'forwards' });
+  $('letterScroll').animate([{ opacity: 0 }, { opacity: 0, offset: .35 }, { opacity: 1 }], { duration: 1100 });
+  await letter.animate([{ transform: from }, { transform: 'none' }],
+    { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished;
+}
+
+new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) { startSnow(); playLetter(); }
+}, { root: $('tree'), threshold: 0.6 }).observe($('note'));
 
 /* ---------------- Rotating ASCII Christmas tree ---------------- */
 function startTree() {
@@ -465,6 +698,8 @@ function startTree() {
 
 // Preview shortcut: add ?tree to the URL to jump straight to the ending
 if (location.search.includes('tree')) { show('tree'); startTree(); }
+// add ?note to jump straight to the letter
+else if (location.search.includes('note')) { show('tree'); startTree(); setTimeout(() => $('tree').scrollTo(0, $('note').offsetTop), 100); }
 </script>
 </body>
 </html>
