@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Great+Vibes&family=Indie+Flower&family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/centralwell-personal-use" rel="stylesheet">
 <style>
   :root { --bg:#000; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -171,13 +172,13 @@
       linear-gradient(#fdf7ea, #f0e6d2);
     border:9px solid; border-image:repeating-linear-gradient(-45deg, #b3172d 0 12px, transparent 12px 20px) 9; }
   .letter { display:none; z-index:10; box-shadow:0 26px 60px rgba(0,0,0,.85); }
-  .letter-inner { height:100%; overflow:hidden; padding:clamp(18px,5vw,34px) clamp(20px,6vw,40px) 40px; }
-  .letter .letter-inner { overflow-y:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
-  .letter .letter-inner::-webkit-scrollbar { display:none; }
+  .letter-inner { height:100%; overflow:hidden; scrollbar-gutter:stable; scrollbar-width:thin;
+    scrollbar-color:#d9c9ad transparent; padding:clamp(18px,5vw,34px) clamp(20px,6vw,40px) 30px; }
+  .letter .letter-inner { overflow-y:auto; -webkit-overflow-scrolling:touch; }
   .greeting { line-height:1.1; margin-bottom:.2em; }
   .lbody { white-space:pre-line; line-height:1.7em; mix-blend-mode:multiply;
     background-image:linear-gradient(transparent calc(100% - 1px), rgba(120,150,190,.28) 1px);
-    background-size:100% 1.7em; background-attachment:local; }
+    background-size:100% 1.7em; }
   .signoff { white-space:pre-line; text-align:right; margin-top:1em; }
   @keyframes blink { 50% { opacity:0; } }
 </style>
@@ -210,7 +211,7 @@ I hope you know how much you mean to me. I'm excited for all the memories we sti
     signoff: "",                 // e.g. "love, Sam" (leave "" to hide it)
 
     // Look
-    greetingFont:  "'Great Vibes', cursive",
+    greetingFont:  "'Centralwell - Personal use', 'Great Vibes', cursive",
     greetingSize:  "clamp(46px, 13vw, 72px)",
     greetingColor: "#b3122e",
     bodyFont:      "'Indie Flower', cursive",
@@ -556,6 +557,41 @@ function startSnow() {
   })(0);
 }
 
+/* ---------------- Fit the note on the page and line it up ---------------- */
+async function fontsReady() {
+  const loads = [`40px ${LETTER.greetingFont}`, `20px ${LETTER.bodyFont}`].map(f => document.fonts.load(f).catch(() => {}));
+  await Promise.race([Promise.all(loads).then(() => document.fonts.ready), sleep(3000)]);
+}
+function fitLetter() {
+  const letter = $('letter'), inner = $('letterInner'), fold = $('fold');
+  const texts = document.querySelectorAll('.lbody, .signoff');
+  letter.style.visibility = 'hidden'; letter.style.display = 'block';
+  const W = letter.offsetWidth;
+  const maxH = Math.min(window.innerHeight * 0.9, 900);
+  let fs = parseFloat(getComputedStyle(inner.querySelector('.lbody')).fontSize), lh;
+  const apply = () => { lh = Math.round(fs * 1.65); texts.forEach(t => { t.style.fontSize = fs + 'px'; t.style.lineHeight = lh + 'px'; }); };
+  apply();
+  letter.style.height = maxH + 'px';
+  while (inner.scrollHeight > inner.clientHeight + 1 && fs > 14) { fs -= 0.5; apply(); }   // shrink a little if needed
+  const border = letter.offsetHeight - letter.clientHeight;
+  const H = Math.round(Math.min(maxH, Math.max(inner.scrollHeight + border, W * 1.15)));
+  letter.style.height = fold.style.height = H + 'px';
+
+  // put each ruled line just under the handwriting
+  const body = inner.querySelector('.lbody');
+  const probe = document.createElement('span');
+  probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+  body.prepend(probe);
+  const baseline = probe.getBoundingClientRect().top - body.getBoundingClientRect().top;
+  probe.remove();
+  const y = Math.round(baseline + lh * 0.1);
+  document.querySelectorAll('.lbody').forEach(b => {
+    b.style.backgroundImage = `linear-gradient(to bottom, transparent ${y}px, rgba(120,150,190,.32) ${y}px, rgba(120,150,190,.32) ${y + 1}px, transparent ${y + 1}px)`;
+    b.style.backgroundSize = `100% ${lh}px`;
+  });
+  letter.style.display = 'none'; letter.style.visibility = '';
+}
+
 /* ---------------- Envelope + letter animation ---------------- */
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let letterStarted = false;
@@ -565,7 +601,9 @@ async function playLetter() {
   const fold = $('fold'), letter = $('letter');
   const anim = (el, frames, opts) => el.animate(frames, Object.assign({ fill: 'forwards' }, opts));
 
-  // size the folded letter, and the paper that sits inside the envelope
+  // size the letter to fit the note, then size the folded copy and the paper inside the envelope
+  await fontsReady();
+  fitLetter();
   fold.style.display = 'block'; fold.style.visibility = 'hidden';
   const W = fold.offsetWidth, H = fold.offsetHeight, ph = H / 3;
   const place = (k, top, h, cloneTop) => {
