@@ -80,69 +80,105 @@
   .treeArea, #note { scroll-snap-align:start; }
   #note { position:relative; height:100vh; height:100dvh; overflow:hidden; }
   #snowCanvas { position:absolute; inset:0; width:100%; height:100%; }
+  .glow { position:absolute; left:50%; top:52%; width:150vmin; height:100vmin; transform:translate(-50%,-50%);
+    background:radial-gradient(closest-side, rgba(255,214,160,.11), rgba(255,214,160,.04) 55%, transparent);
+    pointer-events:none; }
   .stage { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
 
-  .env-wrap { position:relative; width:min(92vw, 560px); aspect-ratio:2.15 / 1;
-    container-type:inline-size; opacity:0; }
-  .env { position:absolute; inset:0; }
-  .env-front, .env-back { position:absolute; inset:0; border-radius:3px; }
+  .env-size { position:relative; width:min(92vw, 560px); aspect-ratio:2.15 / 1;
+    container-type:inline-size; perspective:1300px; }
+  .env-wrap { position:absolute; inset:0; transform-style:preserve-3d; opacity:0; }
+  .env { position:absolute; inset:0; transform-style:preserve-3d; }
+  .face { position:absolute; inset:0; border-radius:3px;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden; }
 
   /* front (address side) */
-  .env-front { background:#fbfaf6; box-shadow:0 18px 40px #000c; overflow:hidden; }
-  .airmail { position:absolute; inset:2.2cqw; border:1.9cqw solid;
-    border-image:repeating-linear-gradient(-45deg, #c41e3a 0 2.4cqw, #fbfaf6 2.4cqw 4cqw) 19; }
-  .from { position:absolute; left:7.5%; top:12%; color:#1d1d1d; line-height:1.05; }
+  .env-front { overflow:hidden; background-color:#f4efe3;
+    background-image:var(--noise), radial-gradient(130% 150% at 28% 15%, #fffdf7 0%, #f5f0e4 50%, #e4dbc6 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.55), inset 0 0 26px rgba(110,85,50,.25), 0 14px 30px rgba(0,0,0,.6); }
+  .airmail { position:absolute; inset:2.2cqw; border:1.9cqw solid; opacity:.9; mix-blend-mode:multiply;
+    border-image:repeating-linear-gradient(-45deg, #b3172d 0 2.4cqw, transparent 2.4cqw 4cqw) 19; }
+  .ink { color:#26211b; mix-blend-mode:multiply; }
+  .from { position:absolute; left:7.5%; top:12%; line-height:1.05; }
   .from .name { font-family:"Great Vibes", cursive; font-size:7.4cqw; }
   .from .lines { font-family:"Mountains of Christmas", serif; font-size:3.1cqw; margin-top:.8cqw;
     font-weight:700; white-space:pre-line; line-height:1.25; }
   .to { position:absolute; left:50%; top:58%; transform:translate(-50%,-50%); text-align:center;
-    font-family:"Mountains of Christmas", serif; font-weight:700; color:#1d1d1d; white-space:pre-line;
+    font-family:"Mountains of Christmas", serif; font-weight:700; white-space:pre-line;
     font-size:3.6cqw; line-height:1.3; }
   .to .name { font-size:5.2cqw; }
-  .stamp { position:absolute; right:7.5%; top:12%; width:15cqw; padding:.9cqw; background:#fff;
-    border:.6cqw dotted #e3ddd0; box-shadow:0 1px 3px #0003; }
+  .stamp { position:absolute; right:7.5%; top:11%; width:15.5cqw; padding:1cqw; transform:rotate(2.5deg);
+    background:#fbf8f0; border:.75cqw dotted #f1ebdf; filter:drop-shadow(0 .3cqw .4cqw rgba(0,0,0,.28)); }
   .stamp-art { background:#1f5135; color:#fdf6e3; text-align:center; padding:1cqw .6cqw .7cqw;
-    font-family:"Mountains of Christmas", serif; font-weight:700; font-size:1.9cqw; line-height:1.1; }
+    background-image:var(--noise); font-family:"Mountains of Christmas", serif; font-weight:700;
+    font-size:1.9cqw; line-height:1.1; }
   .stamp-art svg { width:7cqw; height:7cqw; display:block; margin:0 auto .5cqw; }
-  .postmark { position:absolute; right:4%; bottom:9%; width:27cqw; transform:rotate(-10deg);
-    opacity:.85; color:#c41e3a; }
-  .flake { position:absolute; color:#d4d4d4; font-size:4cqw; }
+  .postmark { position:absolute; right:3.5%; bottom:8%; width:28cqw; transform:rotate(-10deg);
+    color:#b3172d; opacity:.85; mix-blend-mode:multiply; }
+  .flake { position:absolute; color:#cfc9bd; font-size:4cqw; mix-blend-mode:multiply; }
 
   /* back (flap side) */
-  .env-back { display:none; perspective:900px; }
-  .env-back .inside { position:absolute; inset:0; background:#d9cdb6; border-radius:3px; z-index:0; }
-  .paper { position:absolute; left:5%; right:5%; top:5%; height:90%; z-index:2;
-    background:var(--paper, #fffaf0); border-radius:2px; box-shadow:0 -2px 6px #0002;
-    padding:3cqw 4cqw; overflow:hidden; }
-  .paper .g { font-family:"Great Vibes", cursive; font-size:7cqw; color:#b3122e; }
-  .paper .l { height:1.4cqw; border-bottom:1px solid #d9e3f0; margin-top:2.4cqw; }
+  .env-back { transform:rotateY(180deg); perspective:900px; }
+  .env-back .inside { position:absolute; inset:0; border-radius:3px; z-index:0;
+    background:var(--noise), linear-gradient(#9c8b6e, #c3b294 40%, #d6c8ad);
+    box-shadow:inset 0 8px 16px rgba(0,0,0,.5), 0 14px 30px rgba(0,0,0,.6); }
+  .paper { position:absolute; z-index:2; border-radius:1px; background-color:var(--paper, #fffaf0);
+    background-image:var(--noise), linear-gradient(#fffaf0, #efe6d3);
+    box-shadow:0 -1px 3px rgba(0,0,0,.25), inset 0 -2px 3px rgba(120,95,60,.18); }
   .pocket { position:absolute; inset:0; z-index:4; }
-  .pocket div { position:absolute; inset:0; }
-  .pocket .pl { background:#efe8da; clip-path:polygon(0 0, 52% 56%, 0 100%); }
-  .pocket .pr { background:#ece4d4; clip-path:polygon(100% 0, 48% 56%, 100% 100%); }
-  .pocket .pb { background:#f5f0e6; clip-path:polygon(0 100%, 50% 44%, 100% 100%); }
-  .back-shadow { position:absolute; inset:0; box-shadow:0 18px 40px #000c; border-radius:3px; z-index:-1; }
-  .flap { position:absolute; left:0; right:0; top:0; height:60%; z-index:6; transform-origin:top center;
-    filter:drop-shadow(0 2px 2px #0003); }
-  .flap-shape { position:absolute; inset:0; background:#f1eadc; clip-path:polygon(0 0, 100% 0, 50% 100%); }
-  .seal { position:absolute; left:50%; bottom:0; width:13cqw; height:13cqw; transform:translate(-50%, 40%);
-    border-radius:50%; background:radial-gradient(circle at 35% 30%, #e0384f, #9e0f24 70%);
-    box-shadow:0 2px 4px #0006, inset 0 0 0 1cqw #0002; display:flex; align-items:center; justify-content:center;
-    color:#ffd9de; font-family:"Great Vibes", cursive; font-size:7cqw; padding-bottom:.6cqw; }
+  .pocket .pw { position:absolute; inset:0; }
+  .pocket .tri { position:absolute; inset:0; }
+  .pocket .pl { filter:drop-shadow(1px 0 1.4px rgba(0,0,0,.25)); }
+  .pocket .pl .tri { clip-path:polygon(0 0, 52% 55%, 0 100%);
+    background:var(--noise), linear-gradient(90deg, #f2ebdc, #e4d9c3); border-radius:3px; }
+  .pocket .pr { filter:drop-shadow(-1px 0 1.4px rgba(0,0,0,.25)); }
+  .pocket .pr .tri { clip-path:polygon(100% 0, 48% 55%, 100% 100%);
+    background:var(--noise), linear-gradient(270deg, #efe7d6, #e0d4bd); border-radius:3px; }
+  .pocket .pb { filter:drop-shadow(0 -1.5px 2px rgba(0,0,0,.25)); }
+  .pocket .pb .tri { clip-path:polygon(0 100%, 50% 42%, 100% 100%);
+    background:var(--noise), linear-gradient(0deg, #f6f0e4, #e9dfcb); border-radius:3px; }
+  .flap { position:absolute; left:0; right:0; top:0; height:58%; z-index:6;
+    transform-origin:50% 0; transform-style:preserve-3d; }
+  .fface { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .fout { filter:drop-shadow(0 2.5px 2.5px rgba(0,0,0,.32)); }
+  .fin { transform:rotateX(180deg); }
+  .fshape { position:absolute; inset:0; clip-path:polygon(0 0, 100% 0, 50% 100%); }
+  .fout .fshape { background:var(--noise), linear-gradient(#f5efe3, #e6dcc7); }
+  .fin .fshape { background:var(--noise), linear-gradient(#c9ba9e, #ddd1b9); }
+  .seal { position:absolute; left:50%; bottom:0; width:14cqw; height:14cqw; transform:translate(-50%, 42%);
+    filter:drop-shadow(0 .4cqw .5cqw rgba(0,0,0,.45)); }
+  .seal svg { width:100%; height:100%; display:block; }
 
-  /* the full letter */
-  .letter { display:none; position:absolute; inset:0; margin:auto; z-index:10;
-    width:min(92vw, 560px); height:min(86dvh, 820px); transform-origin:top left;
-    background:var(--paper, #fffaf0); border:9px solid;
-    border-image:repeating-linear-gradient(-45deg, #c41e3a 0 12px, var(--paper, #fffaf0) 12px 20px) 9;
-    box-shadow:0 20px 60px #000d; }
-  .letter-scroll { height:100%; overflow-y:auto; -webkit-overflow-scrolling:touch;
-    padding:clamp(18px,5vw,34px) clamp(20px,6vw,40px) 40px; }
-  .letter .greeting { line-height:1.1; margin-bottom:.2em; }
-  .letter .body { white-space:pre-line; line-height:var(--lh, 1.7em);
-    background-image:linear-gradient(transparent calc(100% - 1px), #d6e0ee 1px);
-    background-size:100% var(--lh, 1.7em); background-attachment:local; }
-  .letter .signoff { white-space:pre-line; text-align:right; margin-top:1em; }
+  /* the letter */
+  .foldStage { position:absolute; inset:0; perspective:1400px; pointer-events:none; z-index:9; }
+  .fold, .letter { position:absolute; inset:0; margin:auto; width:min(92vw, 560px);
+    height:min(86vh, 820px, calc(min(92vw, 560px) * 1.5)); }
+  .fold { display:none; transform-origin:0 0; transform-style:preserve-3d; }
+  .panel { position:absolute; left:0; width:100%; transform-style:preserve-3d; }
+  .panel.t { transform-origin:50% 100%; }
+  .panel.b { transform-origin:50% 0; }
+  .pface { position:absolute; inset:0; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .pface.back { transform:rotateX(180deg); background-color:var(--paper, #fffaf0);
+    background-image:var(--noise), linear-gradient(#f8f1e3, #ece2ce); }
+  .pshade { position:absolute; inset:0; background:#2a1d0c; opacity:0; pointer-events:none; }
+  .clone { position:absolute; left:0; width:100%; }
+  .paper-look { box-sizing:border-box; background-color:var(--paper, #fffaf0); background-origin:border-box;
+    background-image:
+      linear-gradient(to bottom, transparent calc(33.333% - 2px), rgba(110,85,50,.13) calc(33.333% - 1px), rgba(255,255,255,.75) calc(33.333% + 1px), transparent calc(33.333% + 3px),
+                                 transparent calc(66.667% - 2px), rgba(110,85,50,.13) calc(66.667% - 1px), rgba(255,255,255,.75) calc(66.667% + 1px), transparent calc(66.667% + 3px)),
+      var(--noise),
+      radial-gradient(140% 90% at 25% 0%, rgba(255,255,255,.7), transparent 60%),
+      linear-gradient(#fdf7ea, #f0e6d2);
+    border:9px solid; border-image:repeating-linear-gradient(-45deg, #b3172d 0 12px, transparent 12px 20px) 9; }
+  .letter { display:none; z-index:10; box-shadow:0 26px 60px rgba(0,0,0,.85); }
+  .letter-inner { height:100%; overflow:hidden; padding:clamp(18px,5vw,34px) clamp(20px,6vw,40px) 40px; }
+  .letter .letter-inner { overflow-y:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .letter .letter-inner::-webkit-scrollbar { display:none; }
+  .greeting { line-height:1.1; margin-bottom:.2em; }
+  .lbody { white-space:pre-line; line-height:1.7em; mix-blend-mode:multiply;
+    background-image:linear-gradient(transparent calc(100% - 1px), rgba(120,150,190,.28) 1px);
+    background-size:100% 1.7em; background-attachment:local; }
+  .signoff { white-space:pre-line; text-align:right; margin-top:1em; }
   @keyframes blink { 50% { opacity:0; } }
 </style>
 </head>
@@ -217,47 +253,64 @@ I hope you know how much you mean to me. I'm excited for all the memories we sti
   </div>
   <div id="note">
     <canvas id="snowCanvas"></canvas>
+    <div class="glow"></div>
     <div class="stage">
-      <div class="env-wrap" id="envWrap">
-        <div class="env" id="env">
-          <div class="env-front" id="envFront">
-            <div class="airmail"></div>
-            <div class="from"><div class="name" id="fromName"></div><div class="lines" id="fromLines"></div></div>
-            <div class="stamp"><div class="stamp-art">
-              <svg viewBox="0 0 40 40"><polygon points="20,4 21.5,8 26,8 22.5,10.5 24,15 20,12.3 16,15 17.5,10.5 14,8 18.5,8" fill="#ffd166"/>
-                <polygon points="20,11 28,21 24,21 31,30 9,30 16,21 12,21" fill="#7bc47f"/><rect x="18" y="30" width="4" height="5" fill="#a66a3f"/></svg>
-              CHWISMAS<br>POST</div></div>
-            <svg class="postmark" viewBox="0 0 170 100">
-              <defs><path id="ring" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
-              <g fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="26"/>
-                <path d="M100 30 q8 -6 16 0 t16 0 t16 0 t16 0"/><path d="M100 43 q8 -6 16 0 t16 0 t16 0 t16 0"/>
-                <path d="M100 56 q8 -6 16 0 t16 0 t16 0 t16 0"/><path d="M100 69 q8 -6 16 0 t16 0 t16 0 t16 0"/>
-              </g>
-              <text font-family="Mountains of Christmas, serif" font-weight="700" font-size="11.5" fill="currentColor" letter-spacing="1">
-                <textPath href="#ring">CHRISTMAS DELIVERY ★ NORTH POLE ★</textPath></text>
-              <text x="50" y="59" text-anchor="middle" font-size="26" fill="currentColor">❄</text>
-            </svg>
-            <div class="flake" style="right:26%; top:12%">❄</div>
-            <div class="flake" style="right:30%; top:52%; font-size:3cqw">❄</div>
-            <div class="flake" style="right:4.5%; top:44%; font-size:3.4cqw">❄</div>
-            <div class="to"><div class="name" id="toName"></div><div id="toLines"></div></div>
-          </div>
-          <div class="env-back" id="envBack">
-            <div class="back-shadow"></div>
-            <div class="inside"></div>
-            <div class="paper" id="paper"><div class="g" id="paperGreeting"></div><div class="l"></div><div class="l"></div><div class="l"></div></div>
-            <div class="pocket"><div class="pl"></div><div class="pr"></div><div class="pb"></div></div>
-            <div class="flap" id="flap"><div class="flap-shape" id="flapShape"></div><div class="seal" id="seal">L</div></div>
+      <div class="env-size" id="envSize">
+        <div class="env-wrap" id="envWrap">
+          <div class="env" id="env">
+            <div class="face env-front">
+              <div class="airmail"></div>
+              <div class="from ink"><div class="name" id="fromName"></div><div class="lines" id="fromLines"></div></div>
+              <div class="stamp"><div class="stamp-art">
+                <svg viewBox="0 0 40 40"><polygon points="20,4 21.5,8 26,8 22.5,10.5 24,15 20,12.3 16,15 17.5,10.5 14,8 18.5,8" fill="#ffd166"/>
+                  <polygon points="20,11 28,21 24,21 31,30 9,30 16,21 12,21" fill="#7bc47f"/><rect x="18" y="30" width="4" height="5" fill="#a66a3f"/></svg>
+                CHWISMAS<br>POST</div></div>
+              <svg class="postmark" viewBox="0 0 170 100">
+                <defs>
+                  <path id="ring" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/>
+                  <filter id="roughInk" x="-5%" y="-5%" width="110%" height="110%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="n"/>
+                    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="m"/>
+                    <feComposite in="SourceGraphic" in2="m" operator="in"/>
+                  </filter>
+                </defs>
+                <g filter="url(#roughInk)">
+                  <g fill="none" stroke="currentColor" stroke-width="2.4">
+                    <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="26"/>
+                    <path d="M100 30 q8 -6 16 0 t16 0 t16 0 t16 0"/><path d="M100 43 q8 -6 16 0 t16 0 t16 0 t16 0"/>
+                    <path d="M100 56 q8 -6 16 0 t16 0 t16 0 t16 0"/><path d="M100 69 q8 -6 16 0 t16 0 t16 0 t16 0"/>
+                  </g>
+                  <text font-family="Mountains of Christmas, serif" font-weight="700" font-size="11.5" fill="currentColor" letter-spacing="1">
+                    <textPath href="#ring">CHRISTMAS DELIVERY ★ NORTH POLE ★</textPath></text>
+                  <text x="50" y="59" text-anchor="middle" font-size="26" fill="currentColor">❄</text>
+                </g>
+              </svg>
+              <div class="flake" style="right:26%; top:12%">❄</div>
+              <div class="flake" style="right:30%; top:52%; font-size:3cqw">❄</div>
+              <div class="flake" style="right:4.5%; top:44%; font-size:3.4cqw">❄</div>
+              <div class="to ink"><div class="name" id="toName"></div><div id="toLines"></div></div>
+            </div>
+            <div class="face env-back">
+              <div class="inside"></div>
+              <div class="paper" id="paper"></div>
+              <div class="pocket">
+                <div class="pw pl"><div class="tri"></div></div>
+                <div class="pw pr"><div class="tri"></div></div>
+                <div class="pw pb"><div class="tri"></div></div>
+              </div>
+              <div class="flap" id="flap">
+                <div class="fface fout"><div class="fshape"></div><div class="seal" id="seal"></div></div>
+                <div class="fface fin"><div class="fshape"></div></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-    <div class="letter" id="letter"><div class="letter-scroll" id="letterScroll">
-      <div class="greeting" id="greeting"></div>
-      <div class="body" id="letterBody"></div>
-      <div class="signoff" id="signoff"></div>
-    </div></div>
+    <div class="foldStage">
+      <div class="fold" id="fold"></div>
+      <div class="letter paper-look" id="letter"><div class="letter-inner" id="letterInner"></div></div>
+    </div>
   </div>
 </section>
 
@@ -386,26 +439,78 @@ window.addEventListener('beforeunload', e => {
   if (watching) { e.preventDefault(); e.returnValue = CONFIG.nagText; return CONFIG.nagText; }
 });
 
-/* ---------------- Letter setup ---------------- */
+/* ---------------- Paper texture ---------------- */
+(function paperTexture() {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'>
+    <filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='3' stitchTiles='stitch'/>
+      <feColorMatrix values='0 0 0 0 .38  0 0 0 0 .3  0 0 0 0 .2  .22 0 0 0 0'/></filter>
+    <filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.018' numOctaves='3' seed='9' stitchTiles='stitch'/>
+      <feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .2  .12 0 0 0 0'/></filter>
+    <rect width='100%' height='100%' filter='url(#m)'/><rect width='100%' height='100%' filter='url(#g)'/></svg>`;
+  document.documentElement.style.setProperty('--noise', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+})();
+
+/* ---------------- Letter + envelope setup ---------------- */
+function makeLetterContent() {
+  const frag = document.createDocumentFragment();
+  const g = document.createElement('div');
+  g.className = 'greeting'; g.textContent = LETTER.greeting;
+  Object.assign(g.style, { fontFamily: LETTER.greetingFont, fontSize: LETTER.greetingSize, color: LETTER.greetingColor });
+  const b = document.createElement('div');
+  b.className = 'lbody'; b.textContent = LETTER.body.trim();
+  Object.assign(b.style, { fontFamily: LETTER.bodyFont, fontSize: LETTER.bodySize, color: LETTER.bodyColor });
+  const s = document.createElement('div');
+  s.className = 'signoff'; s.textContent = LETTER.signoff;
+  Object.assign(s.style, { fontFamily: LETTER.bodyFont, fontSize: LETTER.bodySize, color: LETTER.bodyColor });
+  frag.append(g, b, s);
+  return frag;
+}
+
+function waxSeal() {
+  const pts = [], n = 30;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2;
+    const r = 45 + Math.sin(a * 5 + 1.3) * 1.8 + Math.sin(a * 9 + .4) * 1.3 + (Math.random() - .5) * 2.4;
+    pts.push([50 + Math.cos(a) * r, 50 + Math.sin(a) * r]);
+  }
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  let d = `M${mid(pts[n - 1], pts[0]).join(',')}`;
+  for (let i = 0; i < n; i++) d += ` Q${pts[i].join(',')} ${mid(pts[i], pts[(i + 1) % n]).join(',')}`;
+  return `<svg viewBox="0 0 100 100"><defs>
+    <radialGradient id="wax" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#e5485c"/>
+      <stop offset=".45" stop-color="#b0162c"/><stop offset="1" stop-color="#650916"/></radialGradient>
+    <radialGradient id="press" cx="62%" cy="66%" r="75%"><stop offset="0" stop-color="#c41f37"/>
+      <stop offset="1" stop-color="#7a0c1c"/></radialGradient></defs>
+    <path d="${d}" fill="url(#wax)"/>
+    <circle cx="50" cy="50" r="30" fill="url(#press)"/>
+    <circle cx="50.9" cy="50.9" r="30" fill="none" stroke="#ff9aa8" stroke-opacity=".35" stroke-width="1.3"/>
+    <circle cx="49.1" cy="49.1" r="30" fill="none" stroke="#3d040c" stroke-opacity=".55" stroke-width="1.4"/>
+    <circle cx="50" cy="50" r="22" fill="none" stroke="#5a0814" stroke-opacity=".25" stroke-width="1"/>
+    <ellipse cx="35" cy="28" rx="11" ry="4.5" fill="#fff" opacity=".25" transform="rotate(-32 35 28)"/>
+    <ellipse cx="62" cy="40" rx="5" ry="2" fill="#fff" opacity=".12" transform="rotate(-32 62 40)"/></svg>`;
+}
+
+let panels = {};
 (function setupLetter() {
   document.documentElement.style.setProperty('--paper', LETTER.paperColor);
-  const g = $('greeting');
-  g.textContent = LETTER.greeting;
-  Object.assign(g.style, { fontFamily: LETTER.greetingFont, fontSize: LETTER.greetingSize, color: LETTER.greetingColor });
-  $('paperGreeting').textContent = LETTER.greeting;
-  $('paperGreeting').style.fontFamily = LETTER.greetingFont;
-  $('paperGreeting').style.color = LETTER.greetingColor;
-  const b = $('letterBody');
-  b.textContent = LETTER.body.trim();
-  Object.assign(b.style, { fontFamily: LETTER.bodyFont, fontSize: LETTER.bodySize, color: LETTER.bodyColor });
-  const s = $('signoff');
-  s.textContent = LETTER.signoff;
-  Object.assign(s.style, { fontFamily: LETTER.bodyFont, fontSize: LETTER.bodySize, color: LETTER.bodyColor });
   $('fromName').textContent = ENVELOPE.fromName;
   $('fromLines').textContent = ENVELOPE.fromLines;
   $('toName').textContent = ENVELOPE.toName;
   $('toLines').textContent = ENVELOPE.toLines;
-  $('seal').textContent = (ENVELOPE.toName || ' ')[0];
+  $('seal').innerHTML = waxSeal();
+  $('letterInner').append(makeLetterContent());
+
+  // folded copy of the letter: top, middle and bottom thirds
+  const fold = $('fold');
+  for (const k of ['t', 'm', 'b']) {
+    const p = document.createElement('div');
+    p.className = 'panel ' + k;
+    p.innerHTML = `<div class="pface front"><div class="clone paper-look"><div class="letter-inner"></div></div><div class="pshade"></div></div>` +
+                  (k === 'm' ? '' : `<div class="pface back"><div class="pshade"></div></div>`);
+    p.querySelector('.letter-inner').append(makeLetterContent());
+    fold.appendChild(p);
+    panels[k] = p;
+  }
 })();
 
 /* ---------------- Snow behind the envelope ---------------- */
@@ -443,7 +548,7 @@ function startSnow() {
       ctx.font = `${size}px "JetBrains Mono", monospace`;
       ctx.fillStyle = `rgba(${f.tint},${0.25 + 0.75 * Math.max(pulse, f.sp * 0.6)})`;
       ctx.fillText(ch, x, y);
-      if (pulse > 0.9) {                       // little twinkle cross
+      if (pulse > 0.9) {
         ctx.fillStyle = `rgba(${f.tint},${(pulse - 0.9) * 6})`;
         ctx.fillText('-', x - size * 0.6, y); ctx.fillText('-', x + size * 0.6, y);
       }
@@ -451,59 +556,123 @@ function startSnow() {
   })(0);
 }
 
-/* ---------------- Envelope animation ---------------- */
+/* ---------------- Envelope + letter animation ---------------- */
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let letterStarted = false;
 async function playLetter() {
   if (letterStarted) return; letterStarted = true;
-  const wrap = $('envWrap'), env = $('env'), flap = $('flap'), paper = $('paper'), letter = $('letter');
-  await sleep(500);
+  const wrap = $('envWrap'), env = $('env'), flap = $('flap'), paper = $('paper');
+  const fold = $('fold'), letter = $('letter');
+  const anim = (el, frames, opts) => el.animate(frames, Object.assign({ fill: 'forwards' }, opts));
 
-  // 1. drop in, address side up
-  wrap.style.opacity = 1;
-  await wrap.animate([
-    { transform: 'translateY(-110vh) rotate(-16deg)', easing: 'cubic-bezier(.55,0,.9,.6)' },
-    { transform: 'translateY(5%) rotate(3deg)', offset: .72, easing: 'ease-out' },
-    { transform: 'translateY(-3%) rotate(-1.5deg)', offset: .86, easing: 'ease-in-out' },
-    { transform: 'translateY(0) rotate(0)' }
-  ], { duration: 1400 }).finished;
-  await sleep(900);
+  // size the folded letter, and the paper that sits inside the envelope
+  fold.style.display = 'block'; fold.style.visibility = 'hidden';
+  const W = fold.offsetWidth, H = fold.offsetHeight, ph = H / 3;
+  const place = (k, top, h, cloneTop) => {
+    Object.assign(panels[k].style, { top: top + 'px', height: h + 'px' });
+    Object.assign(panels[k].querySelector('.clone').style, { top: cloneTop + 'px', height: H + 'px' });
+  };
+  place('t', 0, ph + .5, 0);
+  place('m', ph, ph, -ph);
+  place('b', ph - .5 + ph, ph + .5, -2 * ph + .5);
+  panels.t.style.transform = 'translateZ(2px) rotateX(-180deg)';
+  panels.b.style.transform = 'translateZ(1px) rotateX(180deg)';
 
-  // 2. flip over
-  await env.animate([{ transform: 'translateY(0) scaleX(1)' }, { transform: 'translateY(-8%) scaleX(0)' }],
-    { duration: 330, easing: 'ease-in' }).finished;
-  $('envFront').style.display = 'none';
-  $('envBack').style.display = 'block';
-  await env.animate([{ transform: 'translateY(-8%) scaleX(0)' }, { transform: 'translateY(0) scaleX(1)' }],
-    { duration: 330, easing: 'ease-out' }).finished;
-  await sleep(600);
+  const eW = $('envSize').offsetWidth, eH = $('envSize').offsetHeight;
+  const s = Math.min(0.88 * eW / W, 0.84 * eH / ph);
+  const pw = W * s, phh = ph * s, pTop = eH - phh - 0.07 * eH;
+  Object.assign(paper.style, { width: pw + 'px', height: phh + 'px', left: (eW - pw) / 2 + 'px', top: pTop + 'px' });
 
-  // 3. break the seal and open the flap
-  $('seal').animate([{ transform: 'translate(-50%,40%) scale(1)', opacity: 1 },
-    { transform: 'translate(-50%,40%) scale(1.2)', opacity: 1, offset: .4 },
-    { transform: 'translate(-50%,40%) scale(.2)', opacity: 0 }], { duration: 450, fill: 'forwards' });
-  await sleep(350);
-  const open = flap.animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(180deg)' }],
-    { duration: 850, easing: 'ease-in-out', fill: 'forwards' });
-  setTimeout(() => { flap.style.zIndex = 1; $('flapShape').style.background = '#e3d8c3'; }, 425);
-  await open.finished;
-  await sleep(150);
-
-  // 4. letter slides up out of the envelope
-  await paper.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-60%)' }],
-    { duration: 1100, easing: 'cubic-bezier(.3,.8,.3,1)', fill: 'forwards' }).finished;
   await sleep(400);
 
-  // 5. letter comes forward and unfolds; envelope drops away
-  letter.style.display = 'block';
-  const pr = paper.getBoundingClientRect(), lr = letter.getBoundingClientRect();
-  const from = `translate(${pr.left - lr.left}px, ${pr.top - lr.top}px) scale(${pr.width / lr.width}, ${pr.height / lr.height})`;
+  // 1. drifts down like paper and lands address side up
+  wrap.style.opacity = 1;
+  await wrap.animate([
+    { transform: 'translate3d(-10%,-120vh,0) rotateZ(-20deg) rotateX(40deg)' },
+    { transform: 'translate3d(12%,-75vh,0) rotateZ(12deg) rotateX(-28deg)', offset: .3 },
+    { transform: 'translate3d(-8%,-34vh,0) rotateZ(-8deg) rotateX(22deg)', offset: .6 },
+    { transform: 'translate3d(3%,-5vh,0) rotateZ(3deg) rotateX(-9deg)', offset: .84 },
+    { transform: 'translate3d(0,0,0) rotateZ(0deg) rotateX(0deg)' }
+  ], { duration: 2400, easing: 'cubic-bezier(.35,.15,.45,1)' }).finished;
+  await sleep(800);
+
+  // 2. picked up and flipped over in 3D
+  await anim(env, [
+    { transform: 'translateZ(0) rotateX(0deg) rotateY(0deg)' },
+    { transform: 'translateZ(110px) rotateX(14deg) rotateY(-55deg)', offset: .3 },
+    { transform: 'translateZ(130px) rotateX(10deg) rotateY(-130deg)', offset: .62 },
+    { transform: 'translateZ(6px) rotateX(-2deg) rotateY(-182deg)', offset: .9 },
+    { transform: 'translateZ(0) rotateX(0deg) rotateY(-180deg)' }
+  ], { duration: 1300, easing: 'cubic-bezier(.45,.05,.4,1)' }).finished;
+  await sleep(650);
+
+  // 3. the flap resists at the seal, then opens
+  await anim(flap, [{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(16deg)', offset: .6 }, { transform: 'rotateX(10deg)' }],
+    { duration: 520, easing: 'ease-out' }).finished;
+  await sleep(220);
+  const open = anim(flap, [{ transform: 'rotateX(10deg)' }, { transform: 'rotateX(186deg)', offset: .82 }, { transform: 'rotateX(179deg)' }],
+    { duration: 1050, easing: 'cubic-bezier(.45,0,.3,1)' });
+  setTimeout(() => { flap.style.zIndex = 1; }, 470);
+  await open.finished;
+  await sleep(200);
+
+  // 4. the folded letter is tugged out
+  const travel = pTop + phh + 0.04 * eH;
+  await anim(paper, [{ transform: 'translateY(0) rotate(0deg)' }, { transform: `translateY(${-travel * .36}px) rotate(-1.2deg)` }],
+    { duration: 650, easing: 'cubic-bezier(.3,.7,.4,1)' }).finished;
+  await sleep(200);
+  await anim(paper, [
+    { transform: `translateY(${-travel * .36}px) rotate(-1.2deg)` },
+    { transform: `translateY(${-travel * .8}px) rotate(1.2deg)`, offset: .6 },
+    { transform: `translateY(${-travel}px) rotate(0deg)` }
+  ], { duration: 950, easing: 'cubic-bezier(.35,.6,.3,1)' }).finished;
+
+  // swap the paper for the 3D folded letter at exactly the same spot
+  fold.style.transform = 'none';
+  const fr = fold.getBoundingClientRect(), pr = paper.getBoundingClientRect();
+  const sx = pr.width / W, tx = pr.left - fr.left, ty = pr.top - fr.top - sx * ph;
+  const T = (x, y, sc, rz, rx) => `translate(${x}px,${y}px) scale(${sc}) rotateZ(${rz}deg) rotateX(${rx}deg)`;
+  fold.style.transform = T(tx, ty, sx, 0, 0);
+  fold.style.visibility = 'visible';
   paper.style.visibility = 'hidden';
-  wrap.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(70vh) rotate(8deg)', opacity: 0 }],
-    { duration: 1000, easing: 'ease-in', fill: 'forwards' });
-  $('letterScroll').animate([{ opacity: 0 }, { opacity: 0, offset: .35 }, { opacity: 1 }], { duration: 1100 });
-  await letter.animate([{ transform: from }, { transform: 'none' }],
-    { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished;
+
+  // 5. envelope tips over to the left as the letter lifts away
+  wrap.animate([
+    { transform: 'translate(0,0) rotate(0deg)', easing: 'cubic-bezier(.55,0,.85,.45)' },
+    { transform: 'translate(-17%,27%) rotate(-12deg)', offset: .78, easing: 'ease-out' },
+    { transform: 'translate(-16%,25%) rotate(-10.5deg)' }
+  ], { duration: 950, fill: 'forwards' });
+  await anim(fold, [{ transform: T(tx, ty, sx, 0, 0) }, { transform: T(tx, ty - 0.3 * eH, sx, -2, 0) }],
+    { duration: 650, easing: 'cubic-bezier(.3,.7,.4,1)' }).finished;
+
+  // 6. brought up close
+  await anim(fold, [
+    { transform: T(tx, ty - 0.3 * eH, sx, -2, 0) },
+    { transform: T(0, 0, 0.98, 0, 16), offset: .72 },
+    { transform: T(0, 0, 1, 0, 0) }
+  ], { duration: 1250, easing: 'cubic-bezier(.25,.8,.25,1)' }).finished;
+  await sleep(250);
+
+  // 7. unfold: top third, then bottom third
+  const unfold = async (p, from) => {
+    const [front, back] = [p.querySelector('.front .pshade'), p.querySelector('.back .pshade')];
+    back.animate([{ opacity: 0 }, { opacity: .35 }], { duration: 450, easing: 'ease-in', fill: 'forwards' });
+    front.animate([{ opacity: .4, offset: 0 }, { opacity: .4, offset: .5 }, { opacity: 0 }], { duration: 950, fill: 'forwards' });
+    await anim(p, [
+      { transform: `translateZ(${from > 0 ? 1 : 2}px) rotateX(${from}deg)` },
+      { transform: `translateZ(${from > 0 ? 1 : 2}px) rotateX(${from * 0.45}deg)`, offset: .55 },
+      { transform: `translateZ(0px) rotateX(${from > 0 ? -3 : 3}deg)`, offset: .88 },
+      { transform: 'translateZ(0px) rotateX(0deg)' }
+    ], { duration: 950, easing: 'cubic-bezier(.45,.05,.35,1)' }).finished;
+  };
+  await unfold(panels.t, -180);
+  await sleep(120);
+  await unfold(panels.b, 180);
+
+  // 8. swap to the real, scrollable letter
+  letter.style.display = 'block';
+  fold.style.display = 'none';
+  letter.animate([{ boxShadow: '0 0 0 rgba(0,0,0,0)' }, { boxShadow: '0 26px 60px rgba(0,0,0,.85)' }], { duration: 500 });
 }
 
 new IntersectionObserver(entries => {
